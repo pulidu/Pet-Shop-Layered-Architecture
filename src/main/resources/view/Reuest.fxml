@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="550" prefWidth="890.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.pet_shop_01.controller.RequestController">
+
+    <!-- Left Side: Supplier Flower Order Form -->
+    <VBox alignment="TOP_CENTER" layoutX="14.0" layoutY="41.0" prefHeight="442.0" prefWidth="468.0" spacing="20" AnchorPane.leftAnchor="14.0" AnchorPane.rightAnchor="408.0" AnchorPane.topAnchor="41.0">
+
+        <!-- Title -->
+        <Label text="Supplier Order">
+            <font>
+                <Font name="System Bold" size="24" />
+            </font>
+        </Label>
+
+        <!-- Form Fields -->
+        <GridPane hgap="10" vgap="15">
+            <padding>
+                <Insets bottom="10" left="10" right="10" top="10" />
+            </padding>
+
+            <!-- Order ID -->
+            <Label text="Order ID:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="txtOrderId" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+            <!-- Order Date and Time -->
+            <Label text="Order Date and Time:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="txtDateTime" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+            <!-- Delivery Date -->
+            <Label text="Delivery Date:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <DatePicker fx:id="datePickerDelivery" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+            <!-- Category -->
+            <Label text="Category:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <ComboBox fx:id="cmbCategory" onAction="#onCategorySelected" prefWidth="250" promptText="Select Category" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+            <!-- Supplier ID -->
+            <Label text="Supplier ID:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+            <TextField fx:id="txtSupplierId" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+            <!-- Supplier Name -->
+            <Label text="Supplier Name:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+            <TextField fx:id="txtSupplierName" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+            <!-- Flower Quantity -->
+            <Label text="Quantity:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+            <TextField fx:id="txtQty" promptText="e.g., 100" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+            <columnConstraints>
+                <ColumnConstraints />
+                <ColumnConstraints />
+            </columnConstraints>
+            <rowConstraints>
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+                <RowConstraints />
+            </rowConstraints>
+        </GridPane>
+
+        <!-- Buttons -->
+        <HBox alignment="CENTER" spacing="15">
+            <Button fx:id="btnOrder" onAction="#onPlaceOrder" prefWidth="120" style="-fx-background-color: #27ae60; -fx-text-fill: white;" text="Place Order" />
+            <Button fx:id="btnClear" onAction="#onClearForm" prefWidth="120" style="-fx-background-color: #e67e22; -fx-text-fill: white;" text="Clear" />
+        </HBox>
+    </VBox>
+
+    <!-- Right Side: Supplier Search and Table -->
+    <VBox prefWidth="370" spacing="10" AnchorPane.bottomAnchor="20" AnchorPane.rightAnchor="20" AnchorPane.topAnchor="20">
+
+        <!-- Title -->
+        <Label text="Suppliers List">
+            <font>
+                <Font name="System Bold" size="18" />
+            </font>
+        </Label>
+
+        <!-- Search Box -->
+        <TextField fx:id="txtSearchSupplier" onKeyReleased="#onSearchSupplier" promptText="Search by ID, Name, or Category" />
+
+        <!-- Supplier Table -->
+        <TableView fx:id="tblSuppliers" prefHeight="400">
+            <columns>
+                <TableColumn fx:id="colSupplierId" prefWidth="80" text="ID" />
+                <TableColumn fx:id="colSupplierName" prefWidth="120" text="Name" />
+                <TableColumn fx:id="colCategory" prefWidth="120" text="Category" />
+            </columns>
+        </TableView>
+    </VBox>
+</AnchorPane>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefHeight="657.0" prefWidth="1250.0" spacing="15" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.pet_shop_01.controller.EmployeePageHomeController">
+
+    <HBox spacing="20">
+        <Label text="Date:" />
+        <Label fx:id="lblDate" />
+    </HBox>
+
+    <VBox spacing="10">
+        <HBox spacing="20">
+            <Label text="Total Employees:" />
+            <Label fx:id="lblTotalEmployees" />
+        </HBox>
+        <HBox spacing="20">
+            <Label text="Present Employees:" />
+            <Label fx:id="lblPresentCount" />
+        </HBox>
+        <HBox spacing="20">
+            <Label text="Absent Employees:" />
+            <Label fx:id="lblAbsentCount" />
+        </HBox>
+        <HBox spacing="20">
+            <Label text="Present %:" />
+            <Label fx:id="lblPresentPercentage" />
+        </HBox>
+        <HBox spacing="20">
+            <Label text="Absent %:" />
+            <Label fx:id="lblUnpresentPercentage" />
+        </HBox>
+    </VBox>
+
+    <TableView fx:id="employeeTable" editable="true" prefHeight="300">
+        <columns>
+            <TableColumn fx:id="colId" prefWidth="150" text="Employee ID" />
+            <TableColumn fx:id="colName" prefWidth="200" text="Name" />
+            <TableColumn fx:id="colPresent" prefWidth="100" text="Present" />
+        </columns>
+    </TableView>
+
+    <Button fx:id="btnUpdate" text="Update Attendance" onAction="#handleUpdateAttendance"
+            style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-font-weight: bold;" />
+
+</VBox>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="600.0" prefWidth="894.0"
+            xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.pet_shop_01.controller.EmployeeSalaryController">
+
+    <children>
+        <Label layoutX="351.0" layoutY="14.0" text="Employee Salary Details" textFill="#333333">
+            <font>
+                <Font name="System Bold" size="16.0"/>
+            </font>
+        </Label>
+
+        <VBox layoutX="10.0" layoutY="42.0" prefHeight="297.0" prefWidth="874.0" spacing="10">
+            <children>
+                <HBox spacing="10">
+                    <children>
+                        <Label text="Employee ID:"/>
+                        <TextField fx:id="txtEmployeeId" prefWidth="80.0"/>
+
+                        <Label text="Basic Salary:"/>
+                        <TextField fx:id="txtBasicSalary" prefWidth="80.0"/>
+
+                        <Label text="Allowances:"/>
+                        <TextField fx:id="txtAllowance" prefWidth="80.0"/>
+
+                        <Label text="Deductions:"/>
+                        <TextField fx:id="txtDeduction" prefWidth="80.0"/>
+
+                        <Button fx:id="btnSave" onAction="#onSave" text="Save"/>
+                        <Button fx:id="btnUpdate" onAction="#onUpdate" text="Update"/>
+                        <Button fx:id="btnDelete" onAction="#onDelete" text="Delete"/>
+                        <Button fx:id="btnClear" onAction="#onClear" text="Clear"/>
+
+                    </children>
+                </HBox>
+
+                <TableView fx:id="salaryTable" prefHeight="200.0" prefWidth="874.0">
+                    <columns>
+                        <TableColumn fx:id="colId" prefWidth="50.0" text="ID"/>
+                        <TableColumn fx:id="colEmployeeId" prefWidth="80.0" text="Employee ID"/>
+                        <TableColumn fx:id="colEmployeeName" prefWidth="160.0" text="Employee Name"/>
+                        <TableColumn fx:id="colBasicSalary" prefWidth="100.0" text="Basic Salary"/>
+                        <TableColumn fx:id="colAllowance" prefWidth="90.0" text="Allowance"/>
+                        <TableColumn fx:id="colDeduction" prefWidth="90.0" text="Deduction"/>
+                        <TableColumn fx:id="colNetSalary" prefWidth="100.0" text="Net Salary"/>
+                        <TableColumn fx:id="colPaymentDate" prefWidth="120.0" text="Payment Date"/>
+                    </columns>
+                </TableView>
+            </children>
+        </VBox>
+a
+        <BarChart fx:id="netSalaryChart" layoutX="10.0" layoutY="350.0" prefHeight="240.0" prefWidth="874.0" title="Net Salary Per Employee">
+            <xAxis>
+                <CategoryAxis fx:id="xAxis" label="Employee ID" side="BOTTOM"/>
+            </xAxis>
+            <yAxis>
+                <NumberAxis fx:id="yAxis" label="Net Salary" side="LEFT"/>
+            </yAxis>
+        </BarChart>
+    </children>
+</AnchorPane>

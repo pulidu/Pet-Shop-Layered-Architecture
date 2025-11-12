@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.pet_shop_01.controller.EmployeePageAddController">
+    <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
+
+    <GridPane hgap="10" vgap="10">
+        <Label text="Employee ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtEmployeeId" editable="false" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="NIC:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtNic" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Email:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtEmail" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Address:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtAddress" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Job Role:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbJobRole" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Name:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtName" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label text="Contact:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtContact" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+        <Label text="Gender:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cmbGender" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="10" alignment="center">
+        <Button text="Save" onAction="#btnSaveOnAction"
+                style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Update" onAction="#btnUpdateOnAction"
+                style="-fx-background-color: #FF9800; -fx-text-fill: white; -fx-font-weight: bold;"/> <!-- ORANGE -->
+        <Button text="Delete" onAction="#btnDeleteOnAction"
+                style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Clear" onAction="#btnClearOnAction"
+                style="-fx-background-color: #9E9E9E; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="center_left">
+        <Label text="Search:"/>
+        <TextField fx:id="txtSearch" promptText="Search by NIC or Contact"/>
+        <Button text="Search" onAction="#btnSearchOnAction"
+                style="-fx-background-color: #2196f3; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <TableView fx:id="tblEmployee" prefHeight="300">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+            <TableColumn fx:id="colNic" text="NIC" prefWidth="100"/>
+            <TableColumn fx:id="colEmail" text="Email" prefWidth="150"/>
+            <TableColumn fx:id="colAddress" text="Address" prefWidth="150"/>
+            <TableColumn fx:id="colJobRole" text="Job Role" prefWidth="100"/>
+            <TableColumn fx:id="colName" text="Name" prefWidth="100"/>
+            <TableColumn fx:id="colContact" text="Contact" prefWidth="100"/>
+            <TableColumn fx:id="colGender" text="Gender" prefWidth="80"/>
+            <TableColumn fx:id="colHireDate" text="Hire Date" prefWidth="140"/>
+        </columns>
+    </TableView>
+</VBox>

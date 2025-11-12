@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.pet_shop_01.controller.TreatmentController">
+
+   <children>
+      <VBox spacing="10.0" AnchorPane.topAnchor="10.0" AnchorPane.bottomAnchor="10.0"
+            AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="10.0">
+
+         <Label text="Treatment Management" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+
+         <GridPane hgap="10.0" vgap="10.0">
+            <columnConstraints>
+               <ColumnConstraints minWidth="120.0"/>
+               <ColumnConstraints minWidth="200.0"/>
+            </columnConstraints>
+            <rowConstraints>
+               <RowConstraints minHeight="30.0"/>
+               <RowConstraints minHeight="30.0"/>
+               <RowConstraints minHeight="30.0"/>
+               <RowConstraints minHeight="30.0"/>
+               <RowConstraints minHeight="30.0"/>
+            </rowConstraints>
+
+            <Label text="Treatment ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtTreatmentID" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Pet ID:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtPetID" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Type of Treatment:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="comTypeOfTreatment" prefWidth="200.0" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Description:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtDescription" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Label text="Veterinarian:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtVeterinarian" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+         </GridPane>
+
+         <HBox spacing="10.0">
+            <Button text="Save" onAction="#handleSave"
+                    style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Button text="Update" onAction="#handleUpdate"
+                    style="-fx-background-color: #FF9800; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Button text="Delete" onAction="#handleDelete"
+                    style="-fx-background-color: #f44336; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Button text="Reset" onAction="#handleReset"
+                    style="-fx-background-color: #9E9E9E; -fx-text-fill: white; -fx-font-weight: bold;"/>
+         </HBox>
+
+         <HBox spacing="10.0" alignment="CENTER_LEFT">
+            <Label text="Search by Treatment ID:"/>
+            <TextField fx:id="txtSearch" promptText="Enter Treatment ID"/>
+            <Button text="Search" onAction="#handleSearch"
+                    style="-fx-background-color: #2196f3; -fx-text-fill: white; -fx-font-weight: bold;"/>
+         </HBox>
+
+         <TableView fx:id="tblTreatment" prefHeight="270.0" prefWidth="700.0">
+            <columns>
+               <TableColumn fx:id="colTreatmentID" text="Treatment ID" prefWidth="100.0"/>
+               <TableColumn fx:id="colPetID" text="Pet ID" prefWidth="100.0"/>
+               <TableColumn fx:id="colType" text="Treatment Type" prefWidth="130.0"/>
+               <TableColumn fx:id="colDescription" text="Description" prefWidth="180.0"/>
+               <TableColumn fx:id="colVeterinarian" text="Veterinarian" prefWidth="140.0"/>
+               <TableColumn fx:id="colDate" text="Date Created" prefWidth="150.0"/>
+            </columns>
+         </TableView>
+
+      </VBox>
+   </children>
+</AnchorPane>

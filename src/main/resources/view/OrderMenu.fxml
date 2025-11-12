@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.pet_shop_01.controller.OrderMenuController">
+   <children>
+      <AnchorPane layoutX="10.0" layoutY="10.0" prefHeight="523.0" prefWidth="894.0">
+         <children>
+            <Button layoutX="436.0" layoutY="15.0" mnemonicParsing="false" onAction="#btnOrder" text="Request Order">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Button>
+            <Button layoutX="590.0" layoutY="15.0" mnemonicParsing="false" onAction="#btnCustomer" text="Customer Order">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Button>
+            <AnchorPane fx:id="lordPage" layoutX="10.0" layoutY="50.0" prefHeight="460.0" prefWidth="874.0" />
+            <Label layoutX="20.0" layoutY="22.0" prefHeight="25.0" prefWidth="187.0" text="Order  Management">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Label>
+         </children>
+      </AnchorPane>
+   </children>
+</AnchorPane>

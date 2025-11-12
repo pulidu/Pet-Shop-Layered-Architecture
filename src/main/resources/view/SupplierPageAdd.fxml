@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="670.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.pet_shop_01.controller.SupplierPageAddController">
+
+    <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" style="-fx-background: white;" vbarPolicy="AS_NEEDED" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <content>
+            <VBox alignment="TOP_CENTER" maxWidth="950.0" spacing="20.0" style="-fx-padding: 20;">
+                <!-- Header Section -->
+                <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-padding: 0 0 10 0;" text="Manage Pet Shop Suppliers" />
+
+                <!-- Action Buttons -->
+                <HBox alignment="CENTER" spacing="20" style="-fx-padding: 10;">
+                    <Button onAction="#handleAddSupplier" style="-fx-font-weight: bold; -fx-min-width: 100;" text="Add" />
+                    <Button onAction="#handleUpdateSupplier" style="-fx-font-weight: bold; -fx-min-width: 100;" text="Update" />
+                    <Button onAction="#handleDeleteSupplier" style="-fx-font-weight: bold; -fx-min-width: 100;" text="Delete" />
+                    <Button onAction="#handleClearForm" style="-fx-font-weight: bold; -fx-min-width: 100;" text="Clear" />
+                </HBox>
+
+                <!-- Form Section -->
+                <GridPane alignment="CENTER" hgap="15" prefHeight="248.0" prefWidth="853.0" vgap="15">
+                    <padding><Insets bottom="10" left="20" right="20" top="10" /></padding>
+                    <columnConstraints>
+                        <ColumnConstraints halignment="RIGHT" minWidth="150" prefWidth="150" />
+                        <ColumnConstraints minWidth="300" prefWidth="300" />
+                    </columnConstraints>
+
+                    <children>
+                        <Label style="-fx-font-weight: bold;" text="Supplier ID:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="supplierIdField" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label style="-fx-font-weight: bold;" text="Category:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <TextField fx:id="categoryField" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                        <Label style="-fx-font-weight: bold;" text="Supplier Name:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <TextField fx:id="supplierNameField" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                        <Label style="-fx-font-weight: bold;" text="Contact Person:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                        <TextField fx:id="contactPersonField" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                        <Label style="-fx-font-weight: bold;" text="Phone Number:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                        <TextField fx:id="phoneNumberField" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                        <Label style="-fx-font-weight: bold;" text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                        <TextField fx:id="emailField" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                        <Label style="-fx-font-weight: bold;" text="Address:" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                        <TextField fx:id="addressField" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                    </children>
+               <rowConstraints>
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+                  <RowConstraints />
+               </rowConstraints>
+                </GridPane>
+
+                <!-- Search Section -->
+                <HBox alignment="CENTER" spacing="15" style="-fx-padding: 10;">
+                    <Label style="-fx-font-weight: bold;" text="Search:" />
+                    <TextField fx:id="searchField" promptText="Search by name or category" style="-fx-min-width: 300;" />
+                    <Button onAction="#handleSearch" style="-fx-font-weight: bold; -fx-min-width: 80;" text="Search" />
+                    <Button onAction="#handleClearSearch" style="-fx-font-weight: bold; -fx-min-width: 80;" text="Clear" />
+                </HBox>
+
+                <!-- Table Section -->
+                <VBox alignment="CENTER" prefHeight="141.0" prefWidth="758.0" spacing="10" style="-fx-padding: 10;">
+
+                    <TableView fx:id="supplierTable" prefHeight="300" prefWidth="900">
+                        <columns>
+                            <TableColumn fx:id="idColumn" prefWidth="80" text="ID" />
+                            <TableColumn fx:id="categoryColumn" prefWidth="120" text="Category" />
+                            <TableColumn fx:id="nameColumn" prefWidth="150" text="Supplier Name" />
+                            <TableColumn fx:id="contactColumn" prefWidth="150" text="Contact Person" />
+                            <TableColumn fx:id="phoneColumn" prefWidth="120" text="Phone" />
+                            <TableColumn fx:id="emailColumn" prefWidth="180" text="Email" />
+                            <TableColumn fx:id="addressColumn" prefWidth="200" text="Address" />
+                        </columns>
+                    </TableView>
+                </VBox>
+            </VBox>
+        </content>
+    </ScrollPane>
+</AnchorPane>

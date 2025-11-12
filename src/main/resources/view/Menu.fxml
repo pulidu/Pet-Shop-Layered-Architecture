@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="646.0" prefWidth="1297.0" stylesheets="@../styles/menu.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.pet_shop_01.controller.MenuController">
+
+    <children>
+        <!-- Sidebar -->
+        <AnchorPane prefHeight="676.0" prefWidth="301" styleClass="color-sidebar">
+            <children>
+                <Label fx:id="welcomeLabel" alignment="CENTER" layoutX="47.0" layoutY="14.0" prefWidth="200.0" styleClass="welcome-label" text="Welcome!" textAlignment="CENTER">
+                    <font>
+                        <Font name="System Bold" size="18.0" />
+                    </font>
+                </Label>
+
+                <Button layoutX="27.0" layoutY="77.0" onAction="#btngoCustomerpageonaction" prefHeight="45.0" prefWidth="240.0" styleClass="nav-button" text="Customer">
+                    <font>
+                        <Font name="System Bold Italic" size="14.0" />
+                    </font>
+                </Button>
+
+                <Button layoutX="27.0" layoutY="134.0" onAction="#btngoAppoinmentpageonaction" prefHeight="45.0" prefWidth="240.0" styleClass="nav-button" text="Appointment">
+                    <font>
+                        <Font name="System Bold Italic" size="14.0" />
+                    </font>
+                </Button>
+
+                <Button layoutX="27.0" layoutY="191.0" onAction="#btngoEmployeepageonaction" prefHeight="45.0" prefWidth="240.0" styleClass="nav-button" text="Employee">
+                    <font>
+                        <Font name="System Bold Italic" size="14.0" />
+                    </font>
+                </Button>
+
+                <Button layoutX="27.0" layoutY="246.0" onAction="#btngoMedicatepageonaction" prefHeight="45.0" prefWidth="240.0" styleClass="nav-button" text="Treatment">
+                    <font>
+                        <Font name="System Bold Italic" size="14.0" />
+                    </font>
+                </Button>
+
+                <Button layoutX="27.0" layoutY="303.0" onAction="#btngoPrescriptionpageonaction" prefHeight="45.0" prefWidth="240.0" styleClass="nav-button" text="Prescription">
+                    <font>
+                        <Font name="System Bold Italic" size="14.0" />
+                    </font>
+                </Button>
+
+                <Button layoutX="31.0" layoutY="358.0" onAction="#btngoInventrypageonaction" prefHeight="45.0" prefWidth="240.0" styleClass="nav-button" text="Inventory">
+                    <font>
+                        <Font name="System Bold Italic" size="14.0" />
+                    </font>
+                </Button>
+
+                <Button layoutX="31.0" layoutY="413.0" onAction="#btngoSupplierpageonaction" prefHeight="45.0" prefWidth="240.0" styleClass="nav-button" text="Supplier">
+                    <font>
+                        <Font name="System Bold Italic" size="14.0" />
+                    </font>
+                </Button>
+
+                <Button layoutX="31.0" layoutY="523.0" onAction="#btngoPaymentpageonaction" prefHeight="45.0" prefWidth="240.0" styleClass="nav-button" text="Payment">
+                    <font>
+                        <Font name="System Bold Italic" size="14.0" />
+                    </font>
+                </Button>
+
+                <!-- Logout button: use correct handler method -->
+                <Button layoutX="31.0" layoutY="581.0" onAction="#handleLogout" prefHeight="45.0" prefWidth="240.0" styleClass="nav-button" text="Logout">
+                    <font>
+                        <Font name="System Bold Italic" size="14.0" />
+                    </font>
+                </Button>
+            <Button layoutX="27.0" layoutY="468.0" onAction="#btngoOrderpageonaction" prefHeight="45.0" prefWidth="240.0" styleClass="nav-button" text="Order">
+               <font>
+                  <Font name="System Bold Italic" size="14.0" />
+               </font>
+            </Button>
+            </children>
+        </AnchorPane>
+
+        <!-- Main Content Area -->
+        <AnchorPane fx:id="ancMainContainer" layoutX="313.0" layoutY="14.0" prefHeight="628.0" prefWidth="976.0" styleClass="color-bg-main" />
+
+        <!-- Date and Time Labels -->
+        <Label fx:id="lblSetDate" layoutX="984.0" layoutY="649.0" prefHeight="21.0" prefWidth="128.0" style="-fx-background-color: #B6B09F;">
+            <font>
+                <Font name="System Bold" size="14.0" />
+            </font>
+        </Label>
+        <Label fx:id="lblSetTime" layoutX="1146.0" layoutY="649.0" prefHeight="21.0" prefWidth="109.0" style="-fx-background-color: #B6B09F;">
+            <font>
+                <Font name="System Bold" size="14.0" />
+            </font>
+        </Label>
+    </children>
+</AnchorPane>
